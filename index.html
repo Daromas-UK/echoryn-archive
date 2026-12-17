@@ -67,6 +67,19 @@
 @keyframes signal-sweep{to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.signal-scope.is-recovering::after{display:none}}
 @media(max-width:480px){.episode-action{width:100%}.personnel-fields{font-size:13px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.personnel-fields dt{padding-inline-end:6px}}
+
+/* TRANSMISSION_002 and the closing archive reference terminal. */
+.transmission-fields{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;letter-spacing:.65px;color:#bfa8d8}
+.transmission-frame{aspect-ratio:16 / 9;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:#09060E}
+.transmission-frame iframe{display:block;width:100%;height:100%;border:0}
+.episode-panel .transmission-fallback{margin:8px 0 16px;font-size:12px;color:#bfa8d8}
+.transmission-fallback a{color:var(--ink);text-underline-offset:3px}
+.episode-panel .terminal-output{margin:16px 0 12px;padding:12px;border:1px solid var(--line);border-inline-start:2px solid var(--red);background:#09060E;font-size:13px;letter-spacing:.35px}
+.episode-panel .terminal-output p{margin:0}
+.reference-status{color:var(--red);font-size:13px}
+.episode-panel .reference-status:not(:empty){margin-top:8px}
+.episode-panel .reference-status:empty{margin:0}
+.episode-panel #episode02-title{margin:15px 0 0;color:var(--success)}
 </style></head><body><main class="monitor"><section class="screen" aria-label="Echoryn archive terminal"><header><span>ECHORYN // CENTRAL ARCHIVE</span><span class="online"><i class="dot"></i>LINK ACTIVE</span></header><h1>ECHORYN<span style="color:#8662b5">_</span></h1><p class="sub">EXTERNAL ACCESS TERMINAL / ECHO PROTOCOL</p><p class="episode-label">EPISODE 01: THE FRACTURED FREQUENCY</p><svg class="wave" viewBox="0 0 700 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29H700" stroke="#493364" stroke-dasharray="4 7"/><path id="wave" d="M0 29 L700 29" fill="none" stroke="#bf93ff" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div id="log" aria-label="Connection status">&gt; External connection established.<br>&gt; Archive database partially recovered.<br>&gt; Available records: 001<br>&gt; Awaiting archive reference... <span class="cursor"></span></div>
 <section class="network-assets" aria-labelledby="network-assets-title">
   <h2 id="network-assets-title">ECHORYN // RECOVERED NETWORK ASSETS</h2>
@@ -144,7 +157,38 @@
     <h2 id="message-title">RECOVERED MESSAGE</h2>
     <blockquote class="signal-quote">“You can hear me?”</blockquote>
     <p>SOURCE: D-NULL</p>
-    <button type="button" class="episode-action" disabled>[ TRANSMISSION_002 // RECOVERY PENDING ]</button>
+    <button type="button" class="episode-action" id="transmission002-access" aria-controls="transmission002" aria-expanded="false">[ ACCESS TRANSMISSION_002 ]</button>
+  </section>
+</section>
+<section class="episode-panel" id="transmission002" aria-labelledby="transmission002-title" hidden>
+  <h2 id="transmission002-title" tabindex="-1">TRANSMISSION_002</h2>
+  <p class="transmission-fields">
+    <span>SOURCE: D-NULL</span>
+    <span class="episode-warning">CLASSIFICATION: UNAUTHORISED</span>
+    <span>STATUS: RECOVERED</span>
+  </p>
+  <div id="transmission002-player" class="transmission-frame"></div>
+  <p class="transmission-fallback">Player not loading? <a id="transmission002-fallback" href="https://www.youtube.com/watch?v=ZkxTx8bC9uw" target="_blank" rel="noopener noreferrer">Watch on YouTube (new tab)</a>.</p>
+  <div class="terminal-output">
+    <p class="episode-warning">CONNECTION TERMINATED.</p>
+    <p>RESIDUAL DATA DETECTED.</p>
+    <p>ADDITIONAL ARCHIVE REFERENCE REQUIRED.</p>
+  </div>
+  <form id="incident-reference-form" novalidate>
+    <label for="incident-reference">ENTER ARCHIVE REFERENCE</label>
+    <div class="controls">
+      <input id="incident-reference" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="incident-reference-status" required>
+      <button type="submit" class="episode-action">[ AUTHENTICATE REFERENCE ]</button>
+    </div>
+  </form>
+  <p id="incident-reference-status" class="reference-status" role="status"></p>
+  <section id="episode02-gate" aria-labelledby="episode02-title" hidden>
+    <div class="terminal-output">
+      <p>INCIDENT REPORT LOCATED.</p>
+      <p class="episode-warning">CLASSIFICATION: RESTRICTED.</p>
+      <p>DOCUMENT RECOVERY PENDING.</p>
+    </div>
+    <h3 id="episode02-title" tabindex="-1">EPISODE 02 // RESIDUAL ECHOES</h3>
   </section>
 </section>
 <div class="meta"><span>NODE: EXT-001</span><span>INTEGRITY: PARTIAL</span><span>PROTOCOL: ECHO</span></div></section><footer><span>EC / ARCHIVE SYSTEM v1.07</span><div class="footer-controls"><a href="#about" id="aboutLink">About this project</a><button type="button" id="progress-reset" class="footer-reset" hidden>Reset progress</button></div></footer><p id="about" hidden style="font-size:12px;padding:0 10px;color:#bda6d7">Echoryn is a fictional interactive story from Daromas. All records and systems depicted here are fictional.</p></main><script>
@@ -185,6 +229,10 @@ const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0
   const meter = byId('resonance-progress'), percent = byId('resonance-value');
   const holdStatus = byId('hold-status'), recoveryLog = byId('recovery-log');
   const recovered = byId('recovered-message'), announcement = byId('message-announcement');
+  const transmissionAccess = byId('transmission002-access'), transmission = byId('transmission002');
+  const videoHost = byId('transmission002-player');
+  const referenceForm = byId('incident-reference-form'), referenceInput = byId('incident-reference');
+  const referenceStatus = byId('incident-reference-status'), episodeGate = byId('episode02-gate');
   let holdTimer = null, revealTimers = [], lastTuning = null;
   let sessionUnlocked = false;
 
@@ -262,6 +310,7 @@ const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0
     recoveryLog.replaceChildren();
     announcement.textContent = '';
     recovered.hidden = true;
+    syncTransmission();
     scopeDisplay.classList.remove('is-recovering');
   }
   function addRecoveryLine(line) {
@@ -274,6 +323,7 @@ const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0
     if (!animate) {
       recoveryLines.forEach(addRecoveryLine);
       recovered.hidden = false;
+      syncTransmission();
       return;
     }
     if (!reducedMotion.matches) scopeDisplay.classList.add('is-recovering');
@@ -285,6 +335,7 @@ const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0
     revealTimers.push(setTimeout(() => {
       scopeDisplay.classList.remove('is-recovering');
       recovered.hidden = false;
+      syncTransmission();
       announcement.textContent = 'Recovered message from D-NULL: You can hear me?';
       revealTimers = [];
     }, recoveryLines.length * interval));
@@ -387,10 +438,71 @@ const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0
     ref.focus();
   });
 
+  function transmissionAvailable() {
+    return sessionUnlocked && state.stage === RESTORED && !recovered.hidden;
+  }
+  function syncTransmission() {
+    const open = transmissionAvailable() && state.transmissionOpened === true;
+    transmission.hidden = !open;
+    transmissionAccess.setAttribute('aria-expanded', String(open));
+    const authenticated = open && state.referenceAuthenticated === true;
+    referenceForm.hidden = authenticated;
+    episodeGate.hidden = !authenticated;
+    if (!open) {
+      if (videoHost.firstChild) videoHost.replaceChildren();
+      referenceForm.reset();
+      referenceInput.removeAttribute('aria-invalid');
+      referenceStatus.textContent = '';
+      return;
+    }
+    // Create the embed only after a player opens the recovered transmission.
+    if (!videoHost.firstChild) {
+      const player = document.createElement('iframe');
+      player.title = 'TRANSMISSION_002 | YouTube video player';
+      player.loading = 'lazy';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allow = 'encrypted-media; fullscreen; picture-in-picture';
+      player.allowFullscreen = true;
+      player.src = 'https://www.youtube-nocookie.com/embed/ZkxTx8bC9uw';
+      videoHost.append(player);
+    }
+  }
+  transmissionAccess.addEventListener('click', () => {
+    if (!transmissionAvailable()) return;
+    if (state.transmissionOpened !== true) {
+      state.transmissionOpened = true;
+      save();
+    }
+    syncTransmission();
+    byId('transmission002-title').focus();
+  });
+  referenceInput.addEventListener('input', () => {
+    referenceInput.removeAttribute('aria-invalid');
+    referenceStatus.textContent = '';
+  });
+  referenceForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!transmissionAvailable() || transmission.hidden || state.referenceAuthenticated === true) return;
+    if (referenceInput.value.trim().toUpperCase() !== 'IR-107') {
+      referenceInput.setAttribute('aria-invalid', 'true');
+      referenceStatus.textContent = 'REFERENCE NOT RECOGNISED.';
+      referenceInput.focus();
+      return;
+    }
+    state.referenceAuthenticated = true;
+    save();
+    referenceForm.reset();
+    referenceInput.removeAttribute('aria-invalid');
+    referenceStatus.textContent = '';
+    syncTransmission();
+    byId('episode02-title').focus();
+  });
+
   refTrace.setAttribute('d', trace(target));
   setTuning(defaults);
   if (state.stage >= RECORD) unlockArchive();
   else syncPanels();
 })();
+</script></body></html>
 </script></body></html>
 
