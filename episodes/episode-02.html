@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10091b">
+  <title>Echoryn | Episode 02: Residual Echoes</title>
+  <link rel="stylesheet" href="../assets/archive.css">
+  <script src="../assets/progression.js" defer></script>
+</head>
+<body>
+  <main class="monitor">
+    <section class="screen" aria-label="Echoryn archive terminal">
+      <header><span>ECHORYN // CENTRAL ARCHIVE</span><span class="online"><i class="dot" aria-hidden="true"></i>LINK ACTIVE</span></header>
+      <h1 id="episode02-heading">EPISODE 02<span class="archive-heading-marker" aria-hidden="true">_</span></h1>
+      <p class="sub" id="episode02-subtitle" hidden>RESIDUAL ECHOES</p>
+
+      <section class="episode-panel" id="episode02-denied" aria-labelledby="episode02-denied-title">
+        <h2 id="episode02-denied-title" class="episode-warning">ACCESS DENIED.</h2>
+        <p>PREREQUISITE AUTHENTICATION INCOMPLETE.</p>
+        <a class="asset-play episode-action" href="../index.html">[ RETURN TO EPISODE 01 ]</a>
+      </section>
+
+      <section class="episode-panel" id="episode02-record" aria-label="Incident report status" hidden>
+        <div class="terminal-output">
+          <p>REFERENCE: IR-107</p>
+          <p class="episode-warning">CLASSIFICATION: RESTRICTED</p>
+          <p>STATUS: DOCUMENT RECOVERY PENDING</p>
+        </div>
+      </section>
+    </section>
+    <footer>
+      <span>EC / ARCHIVE SYSTEM v1.07</span>
+      <a id="return-to-archive" href="../index.html" hidden>Return to archive</a>
+    </footer>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const episode01 = window.ArchiveProgress?.episode01;
+      const render = () => {
+        const allowed = episode01?.isComplete() === true;
+        document.getElementById('episode02-denied').hidden = allowed;
+        document.getElementById('episode02-subtitle').hidden = !allowed;
+        document.getElementById('episode02-record').hidden = !allowed;
+        document.getElementById('return-to-archive').hidden = !allowed;
+      };
+      render();
+      episode01?.observe(render);
+    });
+  </script>
+</body>
+</html>
