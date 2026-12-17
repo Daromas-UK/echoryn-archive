@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10091b"><title>Echoryn | Central Archive</title><style>
-*{box-sizing:border-box} :root{color-scheme:dark;--ink:#c8a5ff;--dim:#9175b5;--line:#4b3268;--red:#ff8299} body{margin:0;min-height:100svh;background:#08060d;color:var(--ink);font:15px/1.65 'Courier New',monospace;display:grid;place-items:center;padding:20px} .monitor{width:min(850px,100%);border:1px solid #463457;border-radius:24px;background:#171020;padding:12px;box-shadow:0 20px 80px #000,0 0 50px #7e36d017} .screen{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#1c102c,#0c0814 80%);padding:clamp(16px,4vw,36px);min-height:570px;box-shadow:inset 0 0 50px #0008;text-shadow:0 0 8px #a66cff55} .screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);z-index:3} header,footer,.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:1px;color:var(--dim)} header{border-bottom:1px solid var(--line);padding-bottom:12px} .online{color:#cfb3ff}.dot{display:inline-block;width:7px;height:7px;background:#cba2ff;border-radius:50%;box-shadow:0 0 12px #b780ff;margin-right:7px;animation:pulse 2s infinite} h1{font-size:clamp(24px,5vw,42px);line-height:1.1;letter-spacing:3px;margin:28px 0 8px} .sub{color:var(--dim);font-size:12px;letter-spacing:2px;margin:0 0 22px}.wave{width:100%;height:58px;display:block;border-block:1px solid #3c2856;margin:15px 0 20px} #log{white-space:pre-wrap;font-size:13px;min-height:100px;margin:0 0 20px;color:#bfa0ef}.cursor{display:inline-block;width:8px;height:13px;background:var(--ink);animation:blink 1s steps(1) infinite}label{display:block;font-size:12px;letter-spacing:1px;margin-bottom:8px} .controls{display:flex;gap:8px;flex-wrap:wrap}input,button{font:inherit;border:1px solid #7653a2;border-radius:3px;padding:11px 13px;color:var(--ink);background:#0c0814}input{flex:1;min-width:130px;letter-spacing:2px;font-size:16px}button{background:#2b1942;cursor:pointer;font-size:13px;font-weight:bold}button:hover,button:focus-visible{background:#432766}input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #e1caff;outline-offset:3px} #result{margin-top:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.record{border-left:2px solid var(--ink);padding:12px 16px;background:#a66cff0b}.error{color:var(--red)} .hint{font-size:12px;color:var(--dim);margin:12px 0 0} .meta{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}footer{padding:10px 10px 0;align-items:center}footer a{color:#a58ebd;font-size:10px} @keyframes pulse{50%{opacity:.4}}@keyframes blink{50%{opacity:0}} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}} @media(max-width:480px){body{padding:9px}.monitor{padding:7px;border-radius:17px}.screen{padding:16px;min-height:0} .controls button{width:100%}}
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#B895ED;--dim:#9175b5;--line:#4b3268;--red:#E05D75;--success:#80C4A5} body{margin:0;min-height:100svh;background:#09060E;color:var(--ink);font:15px/1.65 'Courier New',monospace;display:grid;place-items:center;padding:20px} .monitor{width:min(850px,100%);border:1px solid #463457;border-radius:24px;background:#171020;padding:12px;box-shadow:0 20px 80px #000,0 0 50px #7e36d017} .screen{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#1c102c,#0c0814 80%);padding:clamp(16px,4vw,36px);min-height:570px;box-shadow:inset 0 0 50px #0008;text-shadow:0 0 8px #a66cff55} .screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);z-index:3} header,footer,.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:1px;color:var(--dim)} header{border-bottom:1px solid var(--line);padding-bottom:12px} .online{color:#cfb3ff}.dot{display:inline-block;width:7px;height:7px;background:#cba2ff;border-radius:50%;box-shadow:0 0 12px #b780ff;margin-right:7px;animation:pulse 2s infinite} h1{font-size:clamp(24px,5vw,42px);line-height:1.1;letter-spacing:3px;margin:28px 0 8px} .sub{color:var(--dim);font-size:12px;letter-spacing:2px;margin:0 0 22px}.wave{width:100%;height:58px;display:block;border-block:1px solid #3c2856;margin:15px 0 20px} #log{white-space:pre-wrap;font-size:13px;min-height:100px;margin:0 0 20px;color:#bfa0ef}.cursor{display:inline-block;width:8px;height:13px;background:var(--ink);animation:blink 1s steps(1) infinite}label{display:block;font-size:12px;letter-spacing:1px;margin-bottom:8px} .controls{display:flex;gap:8px;flex-wrap:wrap}input,button{font:inherit;border:1px solid #7653a2;border-radius:3px;padding:11px 13px;color:var(--ink);background:#0c0814}input{flex:1;min-width:130px;letter-spacing:2px;font-size:16px}button{background:#2b1942;cursor:pointer;font-size:13px;font-weight:bold}button:hover,button:focus-visible{background:#432766}input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #e1caff;outline-offset:3px} #result{margin-top:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.record{border-left:2px solid var(--ink);padding:12px 16px;background:#a66cff0b}.error{color:var(--red)} .hint{font-size:12px;color:var(--dim);margin:12px 0 0} .meta{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}footer{padding:10px 10px 0;align-items:center}footer a{color:#a58ebd;font-size:10px} @keyframes pulse{50%{opacity:.4}}@keyframes blink{50%{opacity:0}} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}} @media(max-width:480px){body{padding:9px}.monitor{padding:7px;border-radius:17px}.screen{padding:16px;min-height:0} .controls button{width:100%}}
 
 .network-assets{margin:0 0 24px;border:1px solid var(--line);border-radius:3px;padding:clamp(12px,3vw,18px);background:#a66cff0b}
 .network-assets h2{margin:0 0 10px;color:#bfa0ef;font-size:12px;letter-spacing:1px;line-height:1.5}
@@ -10,7 +10,64 @@
 .asset-play:hover,.asset-play:focus-visible{background:#432766}
 .network-assets .asset-note{margin:10px 0 0;color:#bfa0ef;font-size:12px}
 @media(max-width:480px){.asset-play{display:block;width:100%}}
-</style></head><body><main class="monitor"><section class="screen" aria-label="Echoryn archive terminal"><header><span>ECHORYN // CENTRAL ARCHIVE</span><span class="online"><i class="dot"></i>LINK ACTIVE</span></header><h1>ECHORYN<span style="color:#8662b5">_</span></h1><p class="sub">EXTERNAL ACCESS TERMINAL / ECHO PROTOCOL</p><svg class="wave" viewBox="0 0 700 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29H700" stroke="#493364" stroke-dasharray="4 7"/><path id="wave" d="M0 29 L700 29" fill="none" stroke="#bf93ff" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div id="log" aria-label="Connection status">&gt; External connection established.<br>&gt; Archive database partially recovered.<br>&gt; Available records: 001<br>&gt; Awaiting archive reference... <span class="cursor"></span></div>
+
+/* Episode 01: Archive terminals and FR-001 scope. */
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.episode-label{margin:-12px 0 22px;color:var(--ink);font-size:12px;letter-spacing:1px}
+.episode-action{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#personnel-access{margin-top:12px}
+.episode-panel{min-width:0;margin-top:20px;padding:clamp(12px,3vw,22px);border:1px solid var(--line);border-radius:3px;background:#130d20;overflow-wrap:anywhere}
+.episode-panel h2{margin:0 0 12px;font-size:clamp(16px,3.5vw,21px);line-height:1.35;letter-spacing:1px}
+.episode-panel h3{font-size:13px;margin:18px 0 6px;letter-spacing:1px}
+.episode-panel p{margin:0 0 12px}
+.episode-panel blockquote{margin:0;padding:9px 12px;border-inline-start:2px solid var(--line);background:#b895ed0c}
+.episode-panel .episode-warning{color:var(--red)}
+.personnel-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);margin:0}
+.personnel-fields dt,.personnel-fields dd{margin:0;padding:5px 0;border-bottom:1px solid #b895ed24}
+.personnel-fields dt{color:#bfa8d8;padding-inline-end:10px}
+.personnel-observations{padding-inline-start:1.25em;margin:0}
+.personnel-observations li+li{margin-top:5px}
+.episode-panel .related-asset{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;letter-spacing:1px}
+.signal-scope{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:#09060E}
+.signal-scope svg{display:block;width:100%;height:clamp(128px,29vw,220px)}
+.trace-reference{stroke:#8e8b95;stroke-width:3.2;stroke-dasharray:5 6}
+.trace-live{stroke:var(--ink);stroke-width:1.8}
+#reconstruction.is-locked .trace-live{stroke:var(--success)}
+.scope-legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:5px 8px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.5px}
+.scope-legend span::before{content:"";display:inline-block;vertical-align:middle;width:18px;margin-inline-end:7px;border-top:2px solid currentColor}
+.scope-legend .legend-reference{color:#b3aeba}
+.scope-legend .legend-reference::before{border-top-style:dashed}
+.is-locked .legend-live{color:var(--success)}
+.scope-controls{min-inline-size:0;margin:14px 0 10px;padding:0;border:0}
+.scope-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center;margin:0 0 6px}
+.scope-control label{margin:0}
+.scope-reading{min-width:5.8ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.scope-control input[type=range]{grid-column:1 / -1;width:100%;min-width:0;min-height:32px;margin:0;padding:0;border:0;border-radius:0;background:transparent;accent-color:var(--ink);cursor:pointer}
+.scope-control input[type=range]:disabled{cursor:default;opacity:.58}
+.resonance-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 4px;font-size:12px;letter-spacing:.6px}
+#resonance-value{font-variant-numeric:tabular-nums}
+#resonance-progress{display:block;width:100%;height:12px;appearance:none;accent-color:var(--ink);border:1px solid var(--line);border-radius:2px;background:#09060E;overflow:hidden}
+#resonance-progress::-webkit-progress-bar{background:#09060E}
+#resonance-progress::-webkit-progress-value{background:var(--ink)}
+#resonance-progress::-moz-progress-bar{background:var(--ink)}
+.is-locked #resonance-progress{accent-color:var(--success)}
+.is-locked #resonance-progress::-webkit-progress-value{background:var(--success)}
+.is-locked #resonance-progress::-moz-progress-bar{background:var(--success)}
+.episode-panel #hold-status{min-height:1.65em;margin:6px 0;color:#bfa8d8;font-size:12px}
+#recovery-log{margin-top:12px;font-size:12px;letter-spacing:.5px;color:var(--success)}
+#recovery-log p{margin:0 0 4px}
+#recovered-message{margin-top:16px;border-color:#80c4a577}
+#recovered-message h2,#recovered-message .signal-quote{color:var(--success)}
+#recovered-message .signal-quote{border-color:var(--success);margin-bottom:12px}
+.episode-action:disabled{cursor:not-allowed;color:#bfa8d8;background:#120c1a;border-color:var(--line)}
+.footer-controls{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.footer-reset,.footer-reset:hover,.footer-reset:focus-visible{border:0;padding:4px 0;background:transparent;color:#a58ebd;font-size:10px;font-weight:normal;text-decoration:underline}
+.signal-scope.is-recovering::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,#80c4a540,transparent);transform:translateX(-100%);animation:signal-sweep 1.6s ease-out forwards}
+@keyframes signal-sweep{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.signal-scope.is-recovering::after{display:none}}
+@media(max-width:480px){.episode-action{width:100%}.personnel-fields{font-size:13px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.personnel-fields dt{padding-inline-end:6px}}
+</style></head><body><main class="monitor"><section class="screen" aria-label="Echoryn archive terminal"><header><span>ECHORYN // CENTRAL ARCHIVE</span><span class="online"><i class="dot"></i>LINK ACTIVE</span></header><h1>ECHORYN<span style="color:#8662b5">_</span></h1><p class="sub">EXTERNAL ACCESS TERMINAL / ECHO PROTOCOL</p><p class="episode-label">EPISODE 01: THE FRACTURED FREQUENCY</p><svg class="wave" viewBox="0 0 700 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29H700" stroke="#493364" stroke-dasharray="4 7"/><path id="wave" d="M0 29 L700 29" fill="none" stroke="#bf93ff" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div id="log" aria-label="Connection status">&gt; External connection established.<br>&gt; Archive database partially recovered.<br>&gt; Available records: 001<br>&gt; Awaiting archive reference... <span class="cursor"></span></div>
 <section class="network-assets" aria-labelledby="network-assets-title">
   <h2 id="network-assets-title">ECHORYN // RECOVERED NETWORK ASSETS</h2>
   <h3>TRANSMISSION_001</h3>
@@ -18,11 +75,322 @@
   <a class="asset-play" href="https://www.youtube.com/watch?v=AERQK8bzG4c" target="_blank" rel="noopener noreferrer">[ PLAY RECOVERED TRANSMISSION ]</a>
   <p class="asset-note">Analysis note: Archive reference remains embedded within the recording.</p>
 </section>
-<form id="form"><label for="ref">ENTER ARCHIVE REFERENCE</label><div class="controls"><input id="ref" placeholder="XX:XX" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required><button type="submit">ACCESS RECORD</button></div></form><p class="hint">Recovery note: reference remains embedded in the original transmission.</p><div id="result" role="status" aria-live="polite"></div><div class="meta"><span>NODE: EXT-001</span><span>INTEGRITY: PARTIAL</span><span>PROTOCOL: ECHO</span></div></section><footer><span>EC / ARCHIVE SYSTEM v1.07</span><a href="#about" id="aboutLink">About this project</a></footer><p id="about" hidden style="font-size:12px;padding:0 10px;color:#bda6d7">Echoryn is a fictional interactive story from Daromas. All records and systems depicted here are fictional.</p></main><script>
+<form id="form"><label for="ref">ENTER ARCHIVE REFERENCE</label><div class="controls"><input id="ref" placeholder="XX:XX" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required><button type="submit">ACCESS RECORD</button></div></form><p class="hint">Recovery note: reference remains embedded in the original transmission.</p><div id="result" role="status" aria-live="polite"></div>
+<button type="button" class="episode-action" id="personnel-access" aria-controls="personnel-record" hidden>[ ACCESS PERSONNEL RECORD ]</button>
+<section class="episode-panel" id="personnel-record" aria-labelledby="personnel-title" hidden>
+  <h2 id="personnel-title" tabindex="-1">PERSONNEL RECORD // PR-D-NULL</h2>
+  <dl class="personnel-fields">
+    <dt>Reference:</dt><dd>PR-D-NULL</dd>
+    <dt>Classification:</dt><dd class="episode-warning">RESTRICTED</dd>
+    <dt>Designation:</dt><dd>DAROMAS</dd>
+    <dt>Registry entry:</dt><dd>Cycle 084</dd>
+    <dt>Division:</dt><dd>Engineering</dd>
+    <dt>Posting:</dt><dd>Sector 07</dd>
+    <dt>Occupation:</dt><dd>Frequency Systems Technician</dd>
+    <dt>Service commenced:</dt><dd>Cycle 102</dd>
+    <dt>Service status:</dt><dd class="episode-warning">TERMINATED</dd>
+    <dt>Last synchronisation:</dt><dd>13:07</dd>
+    <dt>Frequency classification:</dt><dd>UNRESOLVED</dd>
+    <dt>Network connection:</dt><dd>LOST</dd>
+    <dt>Current location:</dt><dd>UNCONFIRMED</dd>
+  </dl>
+  <h3>Performance summary:</h3>
+  <blockquote>Subject demonstrated exceptional technical aptitude and analytical capability during initial operational service. Independent problem-solving capabilities exceeded expected parameters.</blockquote>
+  <h3>Regulatory observations:</h3>
+  <ul class="personnel-observations">
+    <li>Cycle 105: Persistent frequency deviations identified during routine synchronisation assessment.</li>
+    <li>Cycle 106: Corrective interventions failed to produce sustained compliance. Unauthorised broadcasting activity detected.</li>
+    <li>Cycle 107: Continued operational service deemed incompatible with network stability.</li>
+  </ul>
+  <h3 class="episode-warning">Central regulation directive:</h3>
+  <blockquote class="episode-warning">Further corrective intervention is not authorised.</blockquote>
+  <p class="related-asset">RELATED ASSET: FR-001<br>RESIDUAL FREQUENCY DATA<br>STATUS: RECONSTRUCTION REQUIRED</p>
+  <button type="button" class="episode-action" id="reconstruction-access" aria-controls="reconstruction">[ INITIATE FREQUENCY RECONSTRUCTION ]</button>
+</section>
+<section class="episode-panel" id="reconstruction" aria-labelledby="reconstruction-title" hidden>
+  <h2 id="reconstruction-title" tabindex="-1">FR-001 // FREQUENCY RECONSTRUCTION</h2>
+  <p>Align the residual signal with the reference waveform to restore external communications.</p>
+  <div class="signal-scope" id="signal-scope">
+    <svg viewBox="0 0 720 208" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="scope-grid" width="40" height="26" patternUnits="userSpaceOnUse"><path d="M40 0H0V26" fill="none" stroke="#b895ed26" vector-effect="non-scaling-stroke"/></pattern></defs>
+      <rect width="720" height="208" fill="url(#scope-grid)"/>
+      <path d="M0 104H720" fill="none" stroke="#b895ed32" vector-effect="non-scaling-stroke"/>
+      <path id="trace-reference" class="trace-reference" fill="none" vector-effect="non-scaling-stroke"/>
+      <path id="trace-live" class="trace-live" fill="none" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="scope-legend"><span class="legend-reference">REFERENCE</span><span class="legend-live">LIVE SIGNAL</span></div>
+  </div>
+  <fieldset class="scope-controls" id="scope-controls" aria-label="Waveform controls">
+    <div class="scope-control">
+      <label for="frequency">FREQUENCY</label><span class="scope-reading" id="frequency-reading" aria-hidden="true">28 Hz</span>
+      <input id="frequency" type="range" min="10" max="100" step="1" value="28" aria-valuetext="28 hertz">
+    </div>
+    <div class="scope-control">
+      <label for="phase">PHASE</label><span class="scope-reading" id="phase-reading" aria-hidden="true">120°</span>
+      <input id="phase" type="range" min="0" max="360" step="1" value="120" aria-valuetext="120 degrees">
+    </div>
+    <div class="scope-control">
+      <label for="amplitude">AMPLITUDE</label><span class="scope-reading" id="amplitude-reading" aria-hidden="true">38%</span>
+      <input id="amplitude" type="range" min="0" max="100" step="1" value="38" aria-valuetext="38 percent">
+    </div>
+  </fieldset>
+  <div class="resonance-label"><label for="resonance-progress" style="margin:0">RESONANCE MATCH</label><span id="resonance-value">0.0%</span></div>
+  <progress id="resonance-progress" max="100" value="0">0.0%</progress>
+  <p id="hold-status" role="status"></p>
+  <button type="button" class="episode-action" id="scope-reset">[ RESET SIGNAL ]</button>
+  <div id="recovery-log" role="log" aria-label="Signal recovery"></div>
+  <p id="message-announcement" class="sr-only" role="status"></p>
+  <section class="episode-panel" id="recovered-message" aria-labelledby="message-title" hidden>
+    <h2 id="message-title">RECOVERED MESSAGE</h2>
+    <blockquote class="signal-quote">“You can hear me?”</blockquote>
+    <p>SOURCE: D-NULL</p>
+    <button type="button" class="episode-action" disabled>[ TRANSMISSION_002 // RECOVERY PENDING ]</button>
+  </section>
+</section>
+<div class="meta"><span>NODE: EXT-001</span><span>INTEGRITY: PARTIAL</span><span>PROTOCOL: ECHO</span></div></section><footer><span>EC / ARCHIVE SYSTEM v1.07</span><div class="footer-controls"><a href="#about" id="aboutLink">About this project</a><button type="button" id="progress-reset" class="footer-reset" hidden>Reset progress</button></div></footer><p id="about" hidden style="font-size:12px;padding:0 10px;color:#bda6d7">Echoryn is a fictional interactive story from Daromas. All records and systems depicted here are fictional.</p></main><script>
 const form=document.getElementById('form'),ref=document.getElementById('ref'),result=document.getElementById('result');
 // This is a public, client-side puzzle, not a real authentication system.
 const recordText='RECORD 13-07 // RECOVERED\nCLASSIFICATION: RESTRICTED\n\nSUBJECT: DAROMAS\nDESIGNATION: D-NULL\n\nFrequency separation was successful.\n\nSubject believes the incident was an attempted deletion.\n\nSubject must continue to believe this.\n\n[END OF RECOVERED RECORD]';
-form.addEventListener('submit',e=>{e.preventDefault();const key=ref.value.trim().replace(/[:\-\s]/g,'');const ok=key==='1307';result.className=ok?'record':'error';result.textContent=ok?'ACCESS GRANTED. Welcome, Echo.\n\n'+recordText:'ACCESS DENIED. Archive reference not recognised.';});
 document.getElementById('aboutLink').addEventListener('click',e=>{e.preventDefault();const a=document.getElementById('about');a.hidden=!a.hidden;});
 const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0;x<=700;x+=4){const envelope=0.3+0.7*Math.pow(Math.sin(x*.019+t*.0006),2);let y=29+Math.sin(x*.16+t*.004)*Math.sin(x*.037-t*.002)*18*envelope;d+=(x?'L':'M')+x+' '+y.toFixed(2)+' ';}wave.setAttribute('d',d);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(draw);}requestAnimationFrame(draw);
+
+(() => {
+  const byId = id => document.getElementById(id);
+  const defaults = [28, 120, 38];
+  const target = [64, 90, 70];
+  const limits = [[10,100],[0,360],[0,100]];
+  const storageKey = 'echoryn.episode01.progress.v1';
+  const [SEALED, RECORD, PERSONNEL, SCOPE, RESTORED] = [0,1,2,3,4];
+  const holdMs = 3000;
+  const recoveryLines = [
+    'SIGNAL MATCH CONFIRMED.',
+    'RESIDUAL FREQUENCY RECONSTRUCTED.',
+    'EXTERNAL COMMUNICATION CHANNEL ESTABLISHED.'
+  ];
+
+  const personnelAccess = byId('personnel-access');
+  const personnel = byId('personnel-record');
+  const reconstructionAccess = byId('reconstruction-access');
+  const scope = byId('reconstruction');
+  const scopeDisplay = byId('signal-scope');
+  const scopeControls = byId('scope-controls');
+  const scopeReset = byId('scope-reset');
+  const progressReset = byId('progress-reset');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const names = ['frequency','phase','amplitude'];
+  const controls = names.map(byId);
+  const readings = names.map(name => byId(name+'-reading'));
+  const units = [' Hz','°','%'], spokenUnits = [' hertz',' degrees',' percent'];
+  const refTrace = byId('trace-reference'), liveTrace = byId('trace-live');
+  const meter = byId('resonance-progress'), percent = byId('resonance-value');
+  const holdStatus = byId('hold-status'), recoveryLog = byId('recovery-log');
+  const recovered = byId('recovered-message'), announcement = byId('message-announcement');
+  let holdTimer = null, revealTimers = [], lastTuning = null;
+  let sessionUnlocked = false;
+
+  // A circular distance makes 0 and 360 degrees equivalent in both score and graph.
+  function match([frequency, phase, amplitude]) {
+    const difference = Math.abs(phase - target[1]) % 360;
+    const phaseDistance = Math.min(difference, 360 - difference);
+    return Math.max(0, 100 - Math.abs(frequency - target[0]) * 1.1
+      - phaseDistance * 0.3 - Math.abs(amplitude - target[2]) * 0.8);
+  }
+  function validTuning(values) {
+    return Array.isArray(values) && values.length === 3 &&
+      values.every((n,i) => Number.isInteger(n) && n >= limits[i][0] && n <= limits[i][1]);
+  }
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && Number.isInteger(saved.stage) && saved.stage >= RECORD && saved.stage <= RESTORED) {
+        if (saved.stage !== RESTORED) return {stage: saved.stage};
+        if (validTuning(saved.tuning) && match(saved.tuning) >= 98) return saved;
+        return {stage:SCOPE};
+      }
+    } catch (_) { /* A blocked or malformed save must not stop play. */ }
+    return {stage:SEALED};
+  }
+  function save() {
+    try {
+      if (state.stage === SEALED) localStorage.removeItem(storageKey);
+      else localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch (_) { /* Current-session progression still works. */ }
+  }
+  let state = load();
+
+  // Both traces span the same 80 ms time window and use the same vertical gain.
+  function trace([frequency, phase, amplitude]) {
+    const radians = (phase % 360) * Math.PI / 180;
+    const gain = amplitude * .88;
+    let path = '';
+    for (let x=0; x<=720; x+=2) {
+      const t = x / 720 * .08;
+      const y = 104 - Math.sin(2 * Math.PI * frequency * t + radians) * gain;
+      path += (x === 0 ? 'M' : 'L') + x + ' ' + y.toFixed(2) + ' ';
+    }
+    return path;
+  }
+  function tuning() {
+    return controls.map(control => Number(control.value));
+  }
+  function setTuning(values) {
+    controls.forEach((control,i) => { control.value = values[i]; });
+    lastTuning = null;
+    paint();
+  }
+  function paint() {
+    const values = tuning();
+    const score = match(values);
+    liveTrace.setAttribute('d', trace(values));
+    readings.forEach((reading,i) => {
+      reading.textContent = values[i] + units[i];
+      controls[i].setAttribute('aria-valuetext', values[i] + spokenUnits[i]);
+    });
+    percent.textContent = score.toFixed(1) + '%';
+    meter.value = score;
+    meter.textContent = percent.textContent;
+    return score;
+  }
+  function cancelHold() {
+    if (holdTimer !== null) clearTimeout(holdTimer);
+    holdTimer = null;
+    holdStatus.textContent = '';
+  }
+  function clearReveal() {
+    revealTimers.forEach(clearTimeout);
+    revealTimers = [];
+    recoveryLog.replaceChildren();
+    announcement.textContent = '';
+    recovered.hidden = true;
+    scopeDisplay.classList.remove('is-recovering');
+  }
+  function addRecoveryLine(line) {
+    const entry = document.createElement('p');
+    entry.textContent = line;
+    recoveryLog.append(entry);
+  }
+  function showRecovery(animate) {
+    clearReveal();
+    if (!animate) {
+      recoveryLines.forEach(addRecoveryLine);
+      recovered.hidden = false;
+      return;
+    }
+    if (!reducedMotion.matches) scopeDisplay.classList.add('is-recovering');
+    const interval = reducedMotion.matches ? 250 : 650;
+    recoveryLines.forEach((line,i) => {
+      if (i === 0) addRecoveryLine(line);
+      else revealTimers.push(setTimeout(() => addRecoveryLine(line),i * interval));
+    });
+    revealTimers.push(setTimeout(() => {
+      scopeDisplay.classList.remove('is-recovering');
+      recovered.hidden = false;
+      announcement.textContent = 'Recovered message from D-NULL: You can hear me?';
+      revealTimers = [];
+    }, recoveryLines.length * interval));
+  }
+  function syncPanels() {
+    personnelAccess.hidden = !sessionUnlocked;
+    personnel.hidden = !sessionUnlocked || state.stage < PERSONNEL;
+    scope.hidden = !sessionUnlocked || state.stage < SCOPE;
+    progressReset.hidden = state.stage === SEALED;
+    const locked = sessionUnlocked && state.stage === RESTORED;
+    scope.classList.toggle('is-locked', locked);
+    scopeControls.disabled = locked;
+    scopeReset.disabled = locked;
+  }
+  function updateSignal() {
+    if (!sessionUnlocked || state.stage !== SCOPE) return;
+    const values = tuning();
+    const score = paint();
+    if (lastTuning && values.every((n,i) => (i === 1 ? n % 360 : n) === (i === 1 ? lastTuning[i] % 360 : lastTuning[i]))) return;
+    lastTuning = values;
+    cancelHold();
+    if (score < 98) return;
+    holdStatus.textContent = 'SIGNAL ALIGNED. HOLD STEADY…';
+    holdTimer = setTimeout(() => {
+      holdTimer = null;
+      const settled = tuning();
+      if (!sessionUnlocked || state.stage !== SCOPE || match(settled) < 98) return;
+      state = {stage:RESTORED,tuning:settled};
+      save();
+      holdStatus.textContent = '';
+      syncPanels();
+      showRecovery(true);
+    }, holdMs);
+  }
+  function reportAuth(ok) {
+    result.className = ok ? 'record' : 'error';
+    result.textContent = ok ? 'ACCESS GRANTED. Welcome, Echo.\n\n'+recordText
+      : 'ACCESS DENIED. Archive reference not recognised.';
+  }
+  function unlockArchive() {
+    const alreadyUnlocked = sessionUnlocked;
+    sessionUnlocked = true;
+    if (state.stage === SEALED) {
+      state = {stage:RECORD};
+      save();
+    }
+    reportAuth(true);
+    syncPanels();
+    if (state.stage === RESTORED && !alreadyUnlocked) {
+      setTuning(state.tuning);
+      showRecovery(false);
+    }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const key = ref.value.trim().replace(/[:\-\s]/g,'');
+    if (key === '1307') {
+      unlockArchive();
+    } else {
+      sessionUnlocked = false;
+      cancelHold();
+      clearReveal();
+      lastTuning = null;
+      reportAuth(false);
+      syncPanels();
+      if (state.stage === SCOPE) setTuning(defaults);
+    }
+  });
+  personnelAccess.addEventListener('click', () => {
+    if (!sessionUnlocked || state.stage < RECORD) return;
+    if (state.stage === RECORD) { state = {stage:PERSONNEL}; save(); }
+    syncPanels();
+    byId('personnel-title').focus();
+  });
+  reconstructionAccess.addEventListener('click', () => {
+    if (!sessionUnlocked || state.stage < PERSONNEL) return;
+    if (state.stage === PERSONNEL) { state = {stage:SCOPE}; save(); }
+    syncPanels();
+    byId('reconstruction-title').focus();
+  });
+  controls.forEach(control => control.addEventListener('input', updateSignal));
+  scopeReset.addEventListener('click', () => {
+    if (!sessionUnlocked || state.stage !== SCOPE) return;
+    cancelHold();
+    setTuning(defaults);
+  });
+  progressReset.addEventListener('click', () => {
+    if (!confirm('Reset Episode 01 progress on this browser?')) return;
+    cancelHold();
+    clearReveal();
+    state = {stage:SEALED};
+    save();
+    sessionUnlocked = false;
+    setTuning(defaults);
+    form.reset();
+    result.className = '';
+    result.textContent = '';
+    syncPanels();
+    ref.focus();
+  });
+
+  refTrace.setAttribute('d', trace(target));
+  setTuning(defaults);
+  if (state.stage >= RECORD) unlockArchive();
+  else syncPanels();
+})();
 </script></body></html>
+
