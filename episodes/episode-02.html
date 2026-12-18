@@ -7,6 +7,10 @@
   <title>Echoryn | Episode 02: Residual Echoes</title>
   <link rel="stylesheet" href="../assets/archive.css">
   <script src="../assets/progression.js" defer></script>
+  <style>
+    #recover-incident-report { margin-top: 12px; }
+    #system-event-log h3 { margin-top: 0; }
+  </style>
 </head>
 <body>
   <main class="monitor">
@@ -21,12 +25,52 @@
         <a class="asset-play episode-action" href="../index.html">[ RETURN TO EPISODE 01 ]</a>
       </section>
 
-      <section class="episode-panel" id="episode02-record" aria-label="Incident report status" hidden>
-        <div class="terminal-output">
-          <p>REFERENCE: IR-107</p>
-          <p class="episode-warning">CLASSIFICATION: RESTRICTED</p>
-          <p>STATUS: DOCUMENT RECOVERY PENDING</p>
+      <section class="episode-panel" id="episode02-record" aria-label="Incident report" hidden>
+        <div id="incident-report-pending">
+          <div class="terminal-output">
+            <p>REFERENCE: IR-107</p>
+            <p class="episode-warning">CLASSIFICATION: RESTRICTED</p>
+            <p>STATUS: DOCUMENT RECOVERY PENDING</p>
+          </div>
+          <button type="button" class="episode-action" id="recover-incident-report" aria-controls="incident-report">[ RECOVER INCIDENT REPORT IR-107 ]</button>
         </div>
+        <article id="incident-report" aria-labelledby="incident-report-title" hidden>
+          <h2 id="incident-report-title" tabindex="-1">IR-107 // TECHNICAL OCCURRENCE REPORT</h2>
+          <dl class="personnel-fields">
+            <dt>CYCLE:</dt><dd>107</dd>
+            <dt>LOCATION:</dt><dd>SECTOR 07</dd>
+            <dt>TIME OF OCCURRENCE:</dt><dd>13:07</dd>
+            <dt>SUBJECT:</dt><dd>D-NULL</dd>
+            <dt>CLASSIFICATION:</dt><dd class="episode-warning">SYNCHRONISATION FAILURE</dd>
+            <dt>INVESTIGATION STATUS:</dt><dd>CLOSED</dd>
+          </dl>
+
+          <h3>01 // OCCURRENCE SUMMARY</h3>
+          <p>Following repeated deviations from authorised synchronisation parameters, subject D-NULL was referred for compulsory frequency correction.</p>
+          <p>During execution of the correction procedure, an unexpected loss of synchronisation occurred, resulting in complete separation from the central regulation network.</p>
+
+          <h3>02 // INVESTIGATION FINDINGS</h3>
+          <ul class="personnel-observations">
+            <li><strong>F-01:</strong> Pre-operation and post-occurrence diagnostics identified no equipment defects.</li>
+            <li><strong>F-02:</strong> The correction procedure was executed autonomously.</li>
+            <li><strong>F-03:</strong> No unauthorised personnel intervention was identified.</li>
+            <li><strong>F-04:</strong> Network separation is attributed to instability within the subject's residual frequency.</li>
+          </ul>
+
+          <h3>03 // CORRECTIVE ACTION</h3>
+          <p>No further corrective action is required. Restoration of the subject's network connection is not authorised.</p>
+
+          <div class="terminal-output">
+            <p>REPORT APPROVED BY CENTRAL REGULATION INTELLIGENCE</p>
+            <p class="episode-warning">INVESTIGATION CLOSED.</p>
+          </div>
+
+          <section class="related-asset" id="system-event-log" aria-labelledby="system-event-log-title">
+            <h3 id="system-event-log-title">SL-107 // SYSTEM EVENT LOG</h3>
+            <p>STATUS: UNRECOVERED</p>
+            <button type="button" class="episode-action" disabled>[ RECOVER SYSTEM EVENT LOG ]</button>
+          </section>
+        </article>
       </section>
     </section>
     <footer>
@@ -37,15 +81,49 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const episode01 = window.ArchiveProgress?.episode01;
+      const recoveryKey = 'echoryn.episode02.incidentReportRecovered.v1';
+      const recover = document.getElementById('recover-incident-report');
+      const pending = document.getElementById('incident-report-pending');
+      const report = document.getElementById('incident-report');
+      let recoveredForPage = false;
+
+      const wasRecovered = () => {
+        if (recoveredForPage) return true;
+        try {
+          return localStorage.getItem(recoveryKey) === '1';
+        } catch (_) {
+          return false;
+        }
+      };
+
       const render = () => {
         const allowed = episode01?.isComplete() === true;
+        const recovered = allowed && wasRecovered();
         document.getElementById('episode02-denied').hidden = allowed;
         document.getElementById('episode02-subtitle').hidden = !allowed;
         document.getElementById('episode02-record').hidden = !allowed;
         document.getElementById('return-to-archive').hidden = !allowed;
+        pending.hidden = !allowed || recovered;
+        report.hidden = !recovered;
       };
+
+      recover.addEventListener('click', () => {
+        if (episode01?.isComplete() !== true) return;
+        try {
+          localStorage.setItem(recoveryKey, '1');
+        } catch (_) {
+          // Keep the report readable for this page if storage writes are blocked.
+          recoveredForPage = true;
+        }
+        render();
+        document.getElementById('incident-report-title').focus();
+      });
+
       render();
       episode01?.observe(render);
+      window.addEventListener('storage', event => {
+        if (event.key === recoveryKey) render();
+      });
     });
   </script>
 </body>
