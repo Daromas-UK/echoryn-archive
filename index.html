@@ -379,7 +379,7 @@ const wave=document.getElementById('wave');function draw(t){let d='';for(let x=0
   referenceForm.addEventListener('submit', event => {
     event.preventDefault();
     if (!transmissionAvailable() || transmission.hidden || state.referenceAuthenticated === true) return;
-    if (referenceInput.value.trim().toUpperCase() !== 'IR-107') {
+    if (referenceInput.value.replace(/[\s-]/g, '').toUpperCase() !== 'IR107') {
       referenceInput.setAttribute('aria-invalid', 'true');
       referenceStatus.textContent = 'REFERENCE NOT RECOGNISED.';
       referenceInput.focus();
