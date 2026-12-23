@@ -7,11 +7,116 @@
   <title>Echoryn | Episode 02: Residual Echoes</title>
   <link rel="stylesheet" href="../assets/archive.css">
   <script src="../assets/progression.js" defer></script>
+  <style>
+    #recover-incident-report { margin-top: 12px; }
+    #log-reconstruction { letter-spacing: normal; }
+    #log-reconstruction h3 { margin-top: 0; }
+    .archive-document, .log-workbench, .fragment-list > li {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: clamp(8px, 2vw, 14px);
+    }
+    .archive-document + .archive-document { margin-top: 12px; }
+    .archive-document > summary, .log-workbench > summary { cursor: pointer; font-weight: bold; }
+    .archive-document > summary:focus-visible, .log-workbench > summary:focus-visible {
+      outline: 2px solid #e1caff;
+      outline-offset: 3px;
+    }
+    .archive-status { display: block; margin-inline-start: 1.25em; color: #bfa8d8; font-size: 12px; }
+    .archive-status.is-verified, .diagnostic-pass { color: var(--success); }
+    .archive-body { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 12px; }
+    .log-workbench { background: #09060E; }
+    .reference-link { display: inline-block; margin-top: 8px; color: var(--ink); }
+    .fragment-list { padding-inline-start: 2em; }
+    .fragment-list > li + li { margin-top: 6px; }
+    .fragment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .fragment-copy { flex: 1 1 14em; min-width: 0; }
+    .fragment-copy span { display: block; color: #bfa8d8; }
+    .fragment-controls, .log-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fragment-controls button { width: auto; min-width: 44px; min-height: 44px; }
+    #log-feedback { white-space: pre-line; margin-top: 10px; }
+    #log-feedback:empty { margin: 0; }
+    #log-feedback.is-verified { color: var(--success); }
+    #verified-log-title { margin-top: 0; }
+    #analysis-instructions { margin-top: 14px; }
+    .analysis-sources { display: flex; flex-wrap: wrap; gap: 0 12px; margin-bottom: 10px; }
+    .analysis-sources a { padding: 5px 0; color: var(--ink); }
+    .finding-card {
+      min-inline-size: 0; margin: 0 0 14px; padding: clamp(8px, 2vw, 14px);
+      border: 1px solid var(--line); border-radius: 3px;
+    }
+    .finding-card legend { max-width: 100%; padding: 0 5px; font-weight: bold; }
+    .classification-options { display: flex; flex-wrap: wrap; gap: 0 12px; }
+    .finding-option {
+      display: flex; gap: 8px; align-items: start; min-height: 44px;
+      margin: 0; padding: 8px 0; font-size: 13px; letter-spacing: normal;
+    }
+    .finding-option input {
+      flex: 0 0 auto; min-width: 0; width: 1.1em; height: 1.1em;
+      padding: 0; margin: .2em 0 0; accent-color: var(--ink);
+    }
+    .evidence-picker { padding: 7px 0; border-top: 1px solid var(--line); }
+    .evidence-picker summary { cursor: pointer; font-weight: bold; }
+    .evidence-picker summary:focus-visible { outline: 2px solid #e1caff; outline-offset: 3px; }
+    .evidence-option + .evidence-option { border-top: 1px solid var(--line); }
+    .evidence-option span { min-width: 0; }
+    .evidence-option strong { display: block; }
+    .finding-result { display: block; margin: 4px 0 8px; font-weight: bold; }
+    [data-result="supported"] { --result-color: var(--success); }
+    [data-result="contradicted"] { --result-color: var(--red); }
+    [data-result="inconclusive"] { --result-color: #C9A878; }
+    .finding-result, .report-classification dd { color: var(--result-color); }
+    .finding-card[data-result] { border-inline-start: 3px solid var(--result-color); }
+    #analysis-feedback { white-space: pre-line; margin-top: 12px; }
+    #analysis-feedback:empty { margin: 0; }
+    #analysis-feedback.is-verified { color: var(--success); }
+    #supplementary-document { margin-top: 14px; }
+    #transmission003-player { margin-bottom: 8px; }
+    #recovered-reference-panel { margin-top: 16px; }
+    #recovered-reference-form { margin-top: 12px; }
+    #recovered-reference-feedback { margin-top: 8px; }
+    #recovered-reference-feedback:empty { margin: 0; }
+    #episode02-completed-title { color: var(--success); }
+    .archive-brand {
+      display: flex; flex: 1 1 14rem; align-items: center; gap: 12px;
+      min-width: 0;
+    }
+    .archive-brand img {
+      flex: 0 0 auto; display: block; width: clamp(64px, 12vw, 96px);
+      max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px;
+    }
+    .screen > header { align-items: center; }
+    .document-brand {
+      display: block; width: 86px; max-width: 100%; height: auto;
+      margin: 0 0 12px; filter: grayscale(1);
+      border: 1px solid var(--line); border-radius: 2px;
+    }
+    .transmission-heading {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .transmission-heading h2 { margin: 0; min-width: 0; }
+    .transmission-mark {
+      display: block; width: 28px; height: auto; padding: 4px;
+      background: #42364c; border-radius: 2px; flex: 0 0 auto;
+    }
+    @media (max-width: 480px) {
+      .archive-brand { gap: 9px; }
+      .document-brand { width: 72px; }
+    }
+  </style>
 </head>
 <body>
   <main class="monitor">
     <section class="screen" aria-label="Echoryn archive terminal">
-      <header><span>ECHORYN // CENTRAL ARCHIVE</span><span class="online"><i class="dot" aria-hidden="true"></i>LINK ACTIVE</span></header>
+      <header>
+        <div class="archive-brand">
+          <img src="../assets/branding/echoryn-industries.webp" width="400" height="360" alt="Echoryn Industries">
+          <span>ECHORYN // CENTRAL ARCHIVE</span>
+        </div>
+        <span class="online"><i class="dot" aria-hidden="true"></i>LINK ACTIVE</span>
+      </header>
       <h1 id="episode02-heading">EPISODE 02<span class="archive-heading-marker" aria-hidden="true">_</span></h1>
       <p class="sub" id="episode02-subtitle" hidden>RESIDUAL ECHOES</p>
 
@@ -21,12 +126,260 @@
         <a class="asset-play episode-action" href="../index.html">[ RETURN TO EPISODE 01 ]</a>
       </section>
 
-      <section class="episode-panel" id="episode02-record" aria-label="Incident report status" hidden>
-        <div class="terminal-output">
-          <p>REFERENCE: IR-107</p>
-          <p class="episode-warning">CLASSIFICATION: RESTRICTED</p>
-          <p>STATUS: DOCUMENT RECOVERY PENDING</p>
-        </div>
+      <section class="episode-panel" id="episode02-record" aria-label="Episode 02 archive documents" hidden>
+        <details class="archive-document" id="incident-document" open>
+          <summary>IR-107 // TECHNICAL OCCURRENCE REPORT
+            <span class="archive-status" id="incident-asset-status">STATUS: UNRECOVERED</span>
+          </summary>
+          <div class="archive-body">
+            <div id="incident-report-pending">
+              <div class="terminal-output">
+                <p>REFERENCE: IR-107</p>
+                <p class="episode-warning">CLASSIFICATION: RESTRICTED</p>
+                <p>STATUS: DOCUMENT RECOVERY PENDING</p>
+              </div>
+              <button type="button" class="episode-action" id="recover-incident-report" aria-controls="incident-report">[ RECOVER INCIDENT REPORT IR-107 ]</button>
+            </div>
+            <article id="incident-report" aria-labelledby="incident-report-title" hidden>
+              <img class="document-brand" src="../assets/branding/echoryn-industries.webp" width="400" height="360" alt="Echoryn Industries">
+              <h2 id="incident-report-title" tabindex="-1">IR-107 // TECHNICAL OCCURRENCE REPORT</h2>
+              <dl class="personnel-fields">
+                <dt>CYCLE:</dt><dd>107</dd>
+                <dt>LOCATION:</dt><dd>SECTOR 07</dd>
+                <dt>TIME OF OCCURRENCE:</dt><dd>13:07</dd>
+                <dt>SUBJECT:</dt><dd>D-NULL</dd>
+                <dt>CLASSIFICATION:</dt><dd class="episode-warning">SYNCHRONISATION FAILURE</dd>
+                <dt>INVESTIGATION STATUS:</dt><dd>CLOSED</dd>
+              </dl>
+
+              <h3>01 // OCCURRENCE SUMMARY</h3>
+              <p>Following repeated deviations from authorised synchronisation parameters, subject D-NULL was referred for compulsory frequency correction.</p>
+              <p>During execution of the correction procedure, an unexpected loss of synchronisation occurred, resulting in complete separation from the central regulation network.</p>
+
+              <h3>02 // INVESTIGATION FINDINGS</h3>
+              <ul class="personnel-observations">
+                <li><strong>F-01:</strong> Pre-operation and post-occurrence diagnostics identified no equipment defects.</li>
+                <li><strong>F-02:</strong> The correction procedure was executed autonomously.</li>
+                <li><strong>F-03:</strong> No unauthorised personnel intervention was identified.</li>
+                <li><strong>F-04:</strong> Network separation is attributed to instability within the subject's residual frequency.</li>
+              </ul>
+
+              <h3>03 // CORRECTIVE ACTION</h3>
+              <p>No further corrective action is required. Restoration of the subject's network connection is not authorised.</p>
+
+              <div class="terminal-output">
+                <p>REPORT APPROVED BY CENTRAL REGULATION INTELLIGENCE</p>
+                <p class="episode-warning">INVESTIGATION CLOSED.</p>
+              </div>
+            </article>
+          </div>
+        </details>
+
+        <details class="archive-document" id="system-event-log" open hidden>
+          <summary>SL-107 // SYSTEM EVENT LOG
+            <span class="archive-status" id="log-asset-status">STATUS: UNRECOVERED</span>
+          </summary>
+          <div class="archive-body">
+            <button type="button" class="episode-action" id="recover-system-log" aria-controls="log-reconstruction">[ RECOVER SYSTEM EVENT LOG ]</button>
+            <section id="log-reconstruction" aria-labelledby="log-reconstruction-title" hidden>
+              <h3 id="log-reconstruction-title" tabindex="-1">SL-107 // SYSTEM EVENT LOG</h3>
+              <div class="terminal-output">
+                <p>DATA FRAGMENTS: 6/6</p>
+                <p id="log-integrity">SEQUENCE INTEGRITY: COMPROMISED</p>
+                <p id="log-checksum" class="episode-warning">CHECKSUM: INVALID</p>
+              </div>
+
+              <details class="log-workbench" id="log-workbench">
+                <summary id="log-workbench-title">RECONSTRUCT LOG FRAGMENTS</summary>
+                <a class="reference-link" id="consult-procedure" href="#procedure-document">[ CONSULT TP-014 ]</a>
+                <ol class="fragment-list" id="log-fragments" aria-label="Event fragment order"></ol>
+                <div class="log-actions">
+                  <button type="button" class="episode-action" id="validate-log">[ VALIDATE SEQUENCE ]</button>
+                  <button type="button" class="episode-action" id="reset-log">[ RESET FRAGMENTS ]</button>
+                </div>
+                <p class="sr-only" id="log-movement" role="status"></p>
+              </details>
+              <p id="log-feedback" role="status"></p>
+
+              <section class="episode-panel" id="verified-log" aria-labelledby="verified-log-title" hidden>
+                <img class="document-brand" src="../assets/branding/echoryn-industries.webp" width="400" height="360" alt="Echoryn Industries">
+                <h4 id="verified-log-title" tabindex="-1">SL-107 // CHRONOLOGICAL LOG</h4>
+                <ul class="personnel-observations" id="log-timeline">
+                  <li><time>13:06:42</time> — CORRECTION PROCEDURE AUTHORISED</li>
+                  <li><time>13:06:51</time> — SUBJECT FREQUENCY ACQUIRED</li>
+                  <li><time>13:06:58</time> — AUTOMATED CORRECTION INITIALISED</li>
+                  <li class="episode-warning"><time>13:07:00</time> — CONTROL AUTHORITY CONFLICT</li>
+                  <li class="episode-warning"><time>13:07:01</time> — SIGNAL ROUTING MODIFIED</li>
+                  <li><time>13:07:03</time> — SUBJECT CONNECTION LOST</li>
+                </ul>
+                <div class="terminal-output">
+                  <p>CONTROL SOURCE: LOCAL TERMINAL</p>
+                  <p>AUTHORISATION TOKEN: INVALID</p>
+                  <p>ROUTING COMMAND: ACCEPTED</p>
+                  <p>OPERATOR ID: UNRESOLVED</p>
+                </div>
+              </section>
+            </section>
+          </div>
+        </details>
+
+        <details class="archive-document" id="procedure-document" hidden>
+          <summary id="procedure-summary">TP-014 // FREQUENCY CORRECTION
+            <span class="archive-status is-verified">STATUS: AVAILABLE</span>
+          </summary>
+          <div class="archive-body">
+            <img class="document-brand" src="../assets/branding/echoryn-industries.webp" width="400" height="360" alt="Echoryn Industries">
+            <ul class="personnel-observations">
+              <li>Correction procedures require active central authorisation before subject acquisition.</li>
+              <li>The subject's frequency must be acquired before correction can commence.</li>
+              <li>During active correction, control authority is monitored for conflicting requests.</li>
+              <li>Signal routing modifications require an evaluated control request.</li>
+              <li>Following loss of subject connection, active correction and routing operations cease.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="archive-document" id="maintenance-document" open hidden>
+          <summary>MR-072 // EQUIPMENT MAINTENANCE RECORD
+            <span class="archive-status" id="maintenance-asset-status">STATUS: UNRECOVERED</span>
+          </summary>
+          <div class="archive-body">
+            <button type="button" class="episode-action" id="recover-maintenance" aria-controls="maintenance-record">[ RECOVER MAINTENANCE RECORD ]</button>
+            <article id="maintenance-record" aria-labelledby="maintenance-title" hidden>
+              <img class="document-brand" src="../assets/branding/echoryn-industries.webp" width="400" height="360" alt="Echoryn Industries">
+              <h2 id="maintenance-title" tabindex="-1">MR-072 // EQUIPMENT MAINTENANCE RECORD</h2>
+              <dl class="personnel-fields">
+                <dt>REFERENCE:</dt><dd>MR-072</dd>
+                <dt>ASSET:</dt><dd>FREQUENCY CORRECTION TERMINAL</dd>
+                <dt>LOCATION:</dt><dd>SECTOR 07</dd>
+                <dt>CYCLE:</dt><dd>107</dd>
+                <dt>SERVICEABILITY:</dt><dd>CONFIRMED</dd>
+              </dl>
+
+              <h3>01 // DIAGNOSTIC RESULTS</h3>
+              <dl class="personnel-fields">
+                <dt>Frequency acquisition module:</dt><dd class="diagnostic-pass">PASS</dd>
+                <dt>Central authorisation interface:</dt><dd class="diagnostic-pass">PASS</dd>
+                <dt>Signal routing assembly:</dt><dd class="diagnostic-pass">PASS</dd>
+                <dt>Local control interface:</dt><dd class="diagnostic-pass">PASS</dd>
+                <dt>Telemetry recording system:</dt><dd class="diagnostic-pass">PASS</dd>
+              </dl>
+
+              <h3>02 // TECHNICAL LIMITATIONS</h3>
+              <p><strong>M-01:</strong> Local control commands require direct physical interaction with the engineering terminal.</p>
+              <p><strong>M-02:</strong> The central regulation network cannot originate commands classified as LOCAL TERMINAL.</p>
+              <p><strong>M-03:</strong> An invalid authorisation token should prevent modification of the active signal routing configuration.</p>
+
+              <h3>03 // MAINTENANCE OBSERVATIONS</h3>
+              <p><strong>M-04:</strong> Post-occurrence inspection identified no hardware defects capable of generating an unsolicited local control request.</p>
+              <p><strong>M-05:</strong> Operator identification records are maintained separately from equipment telemetry.</p>
+
+              <h3>04 // ENGINEERING DISPOSITION</h3>
+              <div class="terminal-output">
+                <p>NO FAULT FOUND.</p>
+                <p>EQUIPMENT RELEASED TO SERVICE.</p>
+              </div>
+              <p>END OF MAINTENANCE RECORD.</p>
+            </article>
+          </div>
+        </details>
+
+        <section class="episode-panel" id="forensic-analysis" aria-labelledby="forensic-title" hidden>
+          <h2 id="forensic-title">FORENSIC ANALYSIS</h2>
+          <div class="terminal-output">
+            <p>EVIDENCE SOURCES: 3/3</p>
+            <p id="correlation-status">CORRELATION STATUS: PENDING</p>
+          </div>
+          <button type="button" class="episode-action" id="initiate-correlation" aria-controls="analysis-form">[ INITIATE EVIDENCE CORRELATION ]</button>
+          <form id="analysis-form" aria-labelledby="analysis-instructions" hidden>
+            <p id="analysis-instructions" tabindex="-1">Review the recovered documentation. Classify each official investigation finding and attach supporting evidence.</p>
+            <nav class="analysis-sources" aria-label="Recovered evidence">
+              <a href="#incident-document">IR-107</a>
+              <a href="#system-event-log">SL-107</a>
+              <a href="#procedure-document">TP-014</a>
+              <a href="#maintenance-document">MR-072</a>
+            </nav>
+            <div id="finding-matrix"></div>
+            <div class="log-actions">
+              <button type="submit" class="episode-action" id="validate-analysis">[ VALIDATE FINDINGS ]</button>
+              <button type="button" class="episode-action" id="reset-analysis">[ RESET ANALYSIS ]</button>
+            </div>
+          </form>
+          <p id="analysis-feedback" role="status"></p>
+        </section>
+
+        <details class="archive-document" id="supplementary-document" open hidden>
+          <summary>SR-107 // SUPPLEMENTARY INVESTIGATION REPORT
+            <span class="archive-status is-verified">STATUS: GENERATED</span>
+          </summary>
+          <article class="archive-body" aria-labelledby="supplementary-title">
+            <h2 id="supplementary-title" tabindex="-1">SR-107 // SUPPLEMENTARY INVESTIGATION REPORT</h2>
+            <div class="terminal-output">
+              <p class="episode-warning">CLASSIFICATION: UNAUTHORISED</p>
+              <p>SOURCE: EXTERNAL INVESTIGATION</p>
+              <p>REFERENCE: IR-107</p>
+            </div>
+            <dl class="personnel-fields report-classification" id="supplementary-classifications"></dl>
+            <h3>INVESTIGATION CONCLUSION</h3>
+            <blockquote>
+              <p>Recovered telemetry confirms that local manual intervention occurred during the automated correction procedure. The intervention was not authorised, yet the associated routing command was accepted.</p>
+              <p>These findings contradict the official account recorded in IR-107.</p>
+              <p>The underlying cause of separation cannot presently be established.</p>
+            </blockquote>
+            <div class="terminal-output">
+              <p class="episode-warning"><strong>UNAUTHORISED MANUAL INTERVENTION CONFIRMED.</strong></p>
+              <p>OPERATOR IDENTITY: UNRESOLVED</p>
+              <p>INTERVENTION PURPOSE: UNRESOLVED</p>
+            </div>
+          </article>
+        </details>
+
+        <section class="episode-panel" id="episode02-conclusion" aria-label="Investigation conclusion" hidden>
+          <div class="terminal-output">
+            <p>INVESTIGATION FINDINGS VERIFIED.</p>
+            <p>PERSONNEL INTERVENTION: CONFIRMED.</p>
+            <p>OPERATOR IDENTITY: UNRESOLVED.</p>
+          </div>
+
+          <p>EXTERNAL TRANSMISSION DETECTED.</p>
+
+          <section class="related-asset" aria-labelledby="transmission003-title">
+            <div class="transmission-heading">
+              <h2 id="transmission003-title" tabindex="-1">TRANSMISSION_003</h2>
+              <img class="transmission-mark" id="transmission-mark" data-src="../assets/branding/asset-003.webp" width="842" height="839" alt="" aria-hidden="true">
+            </div>
+            <p>SOURCE: D-NULL<br><span id="transmission003-status">STATUS: RECOVERY PENDING</span></p>
+            <button type="button" class="episode-action" id="recover-transmission003" aria-controls="transmission003-media">[ RECOVER TRANSMISSION_003 ]</button>
+            <div id="transmission003-media" hidden>
+              <div class="transmission-frame" id="transmission003-player"></div>
+              <p class="transmission-fallback">Player not loading? <a id="transmission003-fallback" href="https://www.youtube.com/watch?v=1dBsxz2Do_Y" target="_blank" rel="noopener noreferrer">Watch on YouTube (new tab)</a>.</p>
+            </div>
+            <div id="recovered-reference-panel" hidden>
+              <div class="terminal-output">
+                <p>RESIDUAL SIGNAL DETECTED.</p>
+                <p>OPERATOR REFERENCE: UNRESOLVED.</p>
+              </div>
+              <button type="button" class="episode-action" id="enter-recovered-reference" aria-controls="recovered-reference-form">[ ENTER RECOVERED REFERENCE ]</button>
+              <form id="recovered-reference-form" novalidate hidden>
+                <label for="recovered-reference">ENTER RECOVERED REFERENCE</label>
+                <div class="controls">
+                  <input type="text" id="recovered-reference" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="recovered-reference-feedback">
+                  <button type="submit">VERIFY REFERENCE</button>
+                </div>
+                <p id="recovered-reference-feedback" class="episode-warning" role="status"></p>
+              </form>
+            </div>
+            <section id="episode02-completed" aria-labelledby="episode02-completed-title" hidden>
+              <div class="terminal-output">
+                <p>REFERENCE VERIFIED.</p>
+                <p>PERSONNEL RECORD IDENTIFIED.</p>
+                <p>PR-072 // ACCESS RESTRICTED.</p>
+              </div>
+              <h3 id="episode02-completed-title" tabindex="-1">EPISODE 02 // COMPLETED</h3>
+              <p>EPISODE 03 // RECOVERY PENDING</p>
+            </section>
+          </section>
+        </section>
       </section>
     </section>
     <footer>
@@ -37,15 +390,544 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const episode01 = window.ArchiveProgress?.episode01;
+      const recoveryKey = 'echoryn.episode02.incidentReportRecovered.v1';
+      const logRecoveryKey = 'echoryn.episode02.systemLogRecovered.v1';
+      const maintenanceKey = 'echoryn.episode02.maintenanceRecordRecovered.v1';
+      const analysisKey = 'echoryn.episode02.evidenceCorrelation.v1';
+      const byId = id => document.getElementById(id);
+      const episode02 = window.ArchiveProgress?.episode02;
+      const {TRANSMISSION_RECOVERED = 1, COMPLETED = 2} = episode02?.stages ?? {};
+      const videoHost = byId('transmission003-player');
+      const referenceForm = byId('recovered-reference-form');
+      const referenceInput = byId('recovered-reference');
+      const referenceFeedback = byId('recovered-reference-feedback');
+      let endingForPage = null;
+      let referenceOpened = false;
+
+      function endingStage() {
+        return endingForPage?.stage ?? episode02?.read().stage ?? 0;
+      }
+
+      function advanceEnding(stage) {
+        if (stage <= endingStage()) return;
+        const next = {stage};
+        if (episode02?.write(next)) endingForPage = null;
+        else endingForPage = next;
+        render();
+      }
+
+      function syncTransmission(available) {
+        const recovered = available && endingStage() >= TRANSMISSION_RECOVERED;
+        const completed = recovered && endingStage() === COMPLETED;
+        byId('episode02-conclusion').hidden = !available;
+        const mark = byId('transmission-mark');
+        if (available && !mark.hasAttribute('src')) mark.src = mark.dataset.src;
+        else if (!available && mark.hasAttribute('src')) mark.removeAttribute('src');
+        byId('recover-transmission003').hidden = recovered;
+        byId('transmission003-media').hidden = !recovered;
+        byId('transmission003-status').textContent = 'STATUS: ' + (recovered ? 'RECOVERED' : 'RECOVERY PENDING');
+        if (recovered && !videoHost.firstChild) {
+          const player = document.createElement('iframe');
+          player.title = 'TRANSMISSION_003 | YouTube video player';
+          player.loading = 'lazy';
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.allow = 'encrypted-media; fullscreen; picture-in-picture';
+          player.allowFullscreen = true;
+          player.src = 'https://www.youtube-nocookie.com/embed/1dBsxz2Do_Y';
+          videoHost.append(player);
+        } else if (!recovered && videoHost.firstChild) {
+          videoHost.replaceChildren();
+        }
+        byId('recovered-reference-panel').hidden = !recovered || completed;
+        byId('enter-recovered-reference').hidden = referenceOpened;
+        referenceForm.hidden = !recovered || !referenceOpened || completed;
+        byId('episode02-completed').hidden = !completed;
+      }
+
+      const recover = byId('recover-incident-report');
+      const pending = byId('incident-report-pending');
+      const report = byId('incident-report');
+      const recoverLog = byId('recover-system-log');
+      const reconstruction = byId('log-reconstruction');
+      const fragmentList = byId('log-fragments');
+      const validate = byId('validate-log');
+      const reset = byId('reset-log');
+      const feedback = byId('log-feedback');
+      const movement = byId('log-movement');
+      const verifiedLog = byId('verified-log');
+      const workbench = byId('log-workbench');
+      const procedure = byId('procedure-document');
+      const recoverMaintenance = byId('recover-maintenance');
+      const fragments = {
+        K4: ['SUBJECT CONNECTION LOST', 'Subject telemetry unavailable.'],
+        B9: ['CONTROL AUTHORITY CONFLICT', 'Competing request detected during active correction.'],
+        C7: ['CORRECTION PROCEDURE AUTHORISED', 'Central authorisation token accepted.'],
+        F2: ['SIGNAL ROUTING MODIFIED', 'Pending control request evaluated. Routing table updated.'],
+        A6: ['AUTOMATED CORRECTION INITIALISED', 'Correction applied to acquired subject frequency.'],
+        H3: ['SUBJECT FREQUENCY ACQUIRED', 'Subject reference locked. Authorisation verified.']
+      };
+      const initialOrder = ['K4', 'B9', 'C7', 'F2', 'A6', 'H3'];
+      const correctOrder = ['C7', 'H3', 'A6', 'B9', 'F2', 'K4'];
+      let order = [...initialOrder];
+      let recoveredForPage = false;
+      let logRecoveredForPage = false;
+      let logOpened = false;
+      let logLocked = false;
+      let logVisible = false;
+      let maintenanceRecoveredForPage = false;
+
+      const wasRecovered = () => {
+        if (recoveredForPage) return true;
+        try {
+          return localStorage.getItem(recoveryKey) === '1';
+        } catch (_) {
+          return false;
+        }
+      };
+
+      const wasLogRecovered = () => {
+        if (logRecoveredForPage) return true;
+        try {
+          return localStorage.getItem(logRecoveryKey) === '1';
+        } catch (_) {
+          return false;
+        }
+      };
+
+      const wasMaintenanceRecovered = () => {
+        if (maintenanceRecoveredForPage) return true;
+        try {
+          return localStorage.getItem(maintenanceKey) === '1';
+        } catch (_) {
+          return false;
+        }
+      };
+
+      const analysisForm = byId('analysis-form');
+      const analysisFeedback = byId('analysis-feedback');
+      const startAnalysis = byId('initiate-correlation');
+      const evidenceOptions = [
+        ['sl-source', 'SL-107 / CONTROL SOURCE: LOCAL TERMINAL', 'Recovered telemetry classifies the control source as LOCAL TERMINAL.'],
+        ['sl-token', 'SL-107 / AUTHORISATION TOKEN: INVALID', 'Recovered telemetry records an invalid authorisation token.'],
+        ['sl-command', 'SL-107 / ROUTING COMMAND: ACCEPTED', 'Recovered telemetry records an accepted routing command.'],
+        ['sl-routing', 'SL-107 / SIGNAL ROUTING MODIFIED', '13:07:01. Pending control request evaluated. Routing table updated.'],
+        ['sl-loss', 'SL-107 / SUBJECT CONNECTION LOST', '13:07:03. Subject telemetry unavailable.'],
+        ['mr-diagnostics', 'MR-072 / DIAGNOSTIC RESULTS', 'All five diagnostic checks passed.'],
+        ['mr-m01', 'MR-072 / M-01', 'Local control commands require direct physical interaction with the engineering terminal.'],
+        ['mr-m02', 'MR-072 / M-02', 'The central regulation network cannot originate commands classified as LOCAL TERMINAL.'],
+        ['mr-m03', 'MR-072 / M-03', 'An invalid authorisation token should prevent modification of the active signal routing configuration.'],
+        ['mr-m04', 'MR-072 / M-04', 'Post-occurrence inspection identified no hardware defects capable of generating an unsolicited local control request.']
+      ];
+      // Each group needs at least one supporting item. Additional relevant items may also be attached.
+      const findingRules = {
+        'F-01': {classification: 'supported', groups: [['mr-diagnostics']], extra: ['mr-m04']},
+        'F-02': {classification: 'contradicted', groups: [['sl-source'], ['mr-m01', 'mr-m02']], extra: []},
+        'F-03': {classification: 'contradicted', groups: [['sl-token'], ['sl-command']], extra: ['mr-m03']},
+        'F-04': {classification: 'inconclusive', groups: [['sl-routing'], ['sl-loss']], extra: []}
+      };
+      const findingIds = Object.keys(findingRules);
+      const cards = new Map();
+      let analysisOpened = false;
+      let analysisForPage = null;
+      let appliedAnalysis = null;
+
+      function makeElement(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function buildFindingMatrix() {
+        for (const item of report.querySelectorAll('.personnel-observations li')) {
+          const id = item.querySelector('strong').textContent.trim().replace(/:$/, '');
+          const field = makeElement('fieldset', 'finding-card');
+          field.dataset.finding = id;
+          const result = makeElement('output', 'finding-result');
+          result.hidden = true;
+          const options = makeElement('div', 'classification-options');
+          options.setAttribute('role', 'group');
+          options.setAttribute('aria-label', id + ' classification');
+          for (const classification of ['supported', 'contradicted', 'inconclusive']) {
+            const label = makeElement('label', 'finding-option');
+            const input = makeElement('input');
+            input.type = 'radio';
+            input.name = id + '-classification';
+            input.value = classification;
+            label.append(input, classification.toUpperCase());
+            options.append(label);
+          }
+
+          const picker = makeElement('details', 'evidence-picker');
+          const summary = makeElement('summary');
+          picker.append(summary);
+          for (const [key, reference, description] of evidenceOptions) {
+            const label = makeElement('label', 'finding-option evidence-option');
+            const input = makeElement('input');
+            input.type = 'checkbox';
+            input.name = id + '-evidence';
+            input.value = key;
+            const copy = makeElement('span');
+            copy.append(makeElement('strong', '', reference), description);
+            label.append(input, copy);
+            picker.append(label);
+          }
+          field.append(makeElement('legend', '', item.textContent.trim()), result, options, picker);
+          cards.set(id, {field, result, summary});
+          byId('finding-matrix').append(field);
+        }
+        updateEvidenceCounts();
+      }
+
+      function updateEvidenceCounts() {
+        for (const {field, summary} of cards.values()) {
+          const count = field.querySelectorAll('input[type="checkbox"]:checked').length;
+          summary.textContent = 'ATTACHED EVIDENCE: ' + count + ' SELECTED';
+        }
+      }
+
+      function meetsEvidenceRules(submission) {
+        return !!submission && findingIds.every(id => {
+          const response = submission[id];
+          const rule = findingRules[id];
+          if (response?.classification !== rule.classification || !Array.isArray(response.evidence)) return false;
+          const selected = new Set(response.evidence);
+          const relevant = new Set([...rule.groups.flat(), ...rule.extra]);
+          return rule.groups.every(group => group.some(key => selected.has(key)))
+            && [...selected].every(key => relevant.has(key));
+        });
+      }
+
+      function readVerifiedAnalysis() {
+        if (analysisForPage) return analysisForPage;
+        try {
+          const saved = JSON.parse(localStorage.getItem(analysisKey));
+          return meetsEvidenceRules(saved) ? saved : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function analysisAvailable() {
+        return episode01?.isComplete() === true && wasRecovered() && wasLogRecovered() && wasMaintenanceRecovered();
+      }
+
+      function setAnalysisFeedback(message, verified = false) {
+        analysisFeedback.classList.toggle('episode-warning', !!message && !verified);
+        analysisFeedback.classList.toggle('is-verified', verified);
+        analysisFeedback.textContent = message;
+      }
+
+      function fillVerifiedAnalysis(answers) {
+        const reportRows = byId('supplementary-classifications');
+        reportRows.replaceChildren();
+        for (const [id, {field, result}] of cards) {
+          const response = answers?.[id];
+          field.disabled = !!response;
+          result.hidden = !response;
+          if (!response) {
+            delete field.dataset.result;
+            delete result.dataset.result;
+            result.textContent = '';
+          } else {
+            field.dataset.result = response.classification;
+            result.dataset.result = response.classification;
+            result.textContent = response.classification.toUpperCase();
+            const reportResult = makeElement('dd', '', result.textContent);
+            reportResult.dataset.result = response.classification;
+            reportRows.append(makeElement('dt', '', id + ':'), reportResult);
+          }
+          for (const input of field.querySelectorAll('input')) {
+            input.checked = !!response && (input.type === 'radio'
+              ? response.classification === input.value : response.evidence.includes(input.value));
+          }
+        }
+        updateEvidenceCounts();
+      }
+
+      function syncAnalysis(available) {
+        const answers = available ? readVerifiedAnalysis() : null;
+        const complete = !!answers;
+        startAnalysis.hidden = analysisOpened || complete;
+        analysisForm.hidden = !available || !(analysisOpened || complete);
+        analysisFeedback.hidden = !available;
+        byId('forensic-analysis').hidden = !available;
+        byId('correlation-status').textContent = 'CORRELATION STATUS: ' + (complete ? 'VERIFIED' : 'PENDING');
+        byId('supplementary-document').hidden = !complete;
+        syncTransmission(complete);
+        byId('validate-analysis').disabled = complete;
+        byId('reset-analysis').disabled = complete;
+        const revision = answers && JSON.stringify(answers);
+        if (revision !== appliedAnalysis) {
+          if (complete && !appliedAnalysis) byId('supplementary-document').open = true;
+          appliedAnalysis = revision;
+          fillVerifiedAnalysis(answers);
+          setAnalysisFeedback(complete ? 'EVIDENCE CORRELATION VERIFIED.\nSUPPLEMENTARY INVESTIGATION REPORT GENERATED.' : '', complete);
+        }
+      }
+
+      function setDocumentStatus(id, recovered, pending = 'UNRECOVERED') {
+        const status = byId(id);
+        status.textContent = 'STATUS: ' + (recovered ? 'RECOVERED' : pending);
+        status.classList.toggle('is-verified', recovered);
+      }
+
+      function setFeedback(message, verified = false) {
+        feedback.classList.toggle('episode-warning', !!message && !verified);
+        feedback.classList.toggle('is-verified', verified);
+        feedback.textContent = message;
+      }
+
+      function renderFragments() {
+        fragmentList.replaceChildren(...order.map((code, index) => {
+          const [title, description] = fragments[code];
+          const card = document.createElement('li');
+          card.dataset.fragment = code;
+          const row = document.createElement('div');
+          row.className = 'fragment-row';
+          const copy = document.createElement('div');
+          copy.className = 'fragment-copy';
+          const label = document.createElement('strong');
+          label.textContent = code + ' — ' + title;
+          const detail = document.createElement('span');
+          detail.textContent = description;
+          copy.append(label, detail);
+          const controls = document.createElement('div');
+          controls.className = 'fragment-controls';
+          for (const direction of [-1, 1]) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'episode-action';
+            button.dataset.move = direction;
+            button.textContent = direction < 0 ? '↑ UP' : '↓ DOWN';
+            button.setAttribute('aria-label', 'Move ' + code + (direction < 0 ? ' up' : ' down'));
+            const next = index + direction;
+            button.disabled = logLocked || next < 0 || next >= order.length;
+            controls.append(button);
+          }
+          row.append(copy, controls);
+          card.append(row);
+          return card;
+        }));
+      }
+
+      const canEdit = () => !reconstruction.hidden && episode01?.isComplete() === true
+        && wasRecovered() && !wasLogRecovered();
+
       const render = () => {
         const allowed = episode01?.isComplete() === true;
+        const recovered = allowed && wasRecovered();
         document.getElementById('episode02-denied').hidden = allowed;
         document.getElementById('episode02-subtitle').hidden = !allowed;
         document.getElementById('episode02-record').hidden = !allowed;
         document.getElementById('return-to-archive').hidden = !allowed;
+        pending.hidden = !allowed || recovered;
+        report.hidden = !recovered;
+
+        const completed = recovered && wasLogRecovered();
+        const visible = recovered && (logOpened || completed);
+        byId('system-event-log').hidden = !recovered;
+        recoverLog.hidden = visible;
+        reconstruction.hidden = !visible;
+        verifiedLog.hidden = !completed;
+        procedure.hidden = !visible;
+        setDocumentStatus('incident-asset-status', recovered);
+        setDocumentStatus('log-asset-status', completed, visible ? 'RECONSTRUCTION PENDING' : 'UNRECOVERED');
+        if (visible !== logVisible || completed !== logLocked) {
+          workbench.open = visible && !completed;
+          logVisible = visible;
+        }
+        byId('log-workbench-title').textContent = completed ? 'REVIEW LOCKED FRAGMENTS' : 'RECONSTRUCT LOG FRAGMENTS';
+        if (completed !== logLocked || !fragmentList.firstChild) {
+          logLocked = completed;
+          order = [...(completed ? correctOrder : initialOrder)];
+          renderFragments();
+          setFeedback(completed ? 'CHECKSUM VERIFIED.\nSYSTEM EVENT LOG RECOVERED.' : '', completed);
+        }
+        byId('log-integrity').textContent = 'SEQUENCE INTEGRITY: ' + (completed ? 'RESTORED' : 'COMPROMISED');
+        byId('log-checksum').textContent = 'CHECKSUM: ' + (completed ? 'VERIFIED' : 'INVALID');
+        byId('log-checksum').classList.toggle('episode-warning', !completed);
+        validate.disabled = completed;
+        reset.disabled = completed;
+
+        const maintenanceRecovered = completed && wasMaintenanceRecovered();
+        byId('maintenance-document').hidden = !completed;
+        recoverMaintenance.hidden = maintenanceRecovered;
+        byId('maintenance-record').hidden = !maintenanceRecovered;
+        syncAnalysis(maintenanceRecovered);
+        setDocumentStatus('maintenance-asset-status', maintenanceRecovered);
       };
+
+      recover.addEventListener('click', () => {
+        if (episode01?.isComplete() !== true) return;
+        try {
+          localStorage.setItem(recoveryKey, '1');
+        } catch (_) {
+          // Keep the report readable for this page if storage writes are blocked.
+          recoveredForPage = true;
+        }
+        render();
+        document.getElementById('incident-report-title').focus();
+      });
+
+      recoverLog.addEventListener('click', () => {
+        if (episode01?.isComplete() !== true || !wasRecovered()) return;
+        logOpened = true;
+        render();
+        byId('log-reconstruction-title').focus();
+      });
+
+      byId('consult-procedure').addEventListener('click', event => {
+        event.preventDefault();
+        if (procedure.hidden) return;
+        procedure.open = true;
+        byId('procedure-summary').focus();
+      });
+
+      recoverMaintenance.addEventListener('click', () => {
+        if (episode01?.isComplete() !== true || !wasRecovered() || !wasLogRecovered()) return;
+        try {
+          localStorage.setItem(maintenanceKey, '1');
+        } catch (_) {
+          maintenanceRecoveredForPage = true;
+        }
+        render();
+        byId('maintenance-title').focus();
+      });
+
+      fragmentList.addEventListener('click', event => {
+        const button = event.target.closest('button[data-move]');
+        if (!button || button.disabled || !canEdit()) return;
+        const code = button.closest('[data-fragment]').dataset.fragment;
+        const index = order.indexOf(code);
+        const direction = Number(button.dataset.move);
+        const next = index + direction;
+        if (next < 0 || next >= order.length) return;
+        [order[index], order[next]] = [order[next], order[index]];
+        renderFragments();
+        const card = fragmentList.children[next];
+        const sameDirection = card.querySelector('[data-move="' + direction + '"]:enabled');
+        (sameDirection || card.querySelector('button:enabled'))?.focus();
+        setFeedback('');
+        movement.textContent = code + ' moved to position ' + (next + 1) + ' of ' + order.length + '.';
+      });
+
+      reset.addEventListener('click', () => {
+        if (!canEdit()) return;
+        order = [...initialOrder];
+        renderFragments();
+        setFeedback('');
+        movement.textContent = 'Fragments reset to their starting order.';
+      });
+
+      validate.addEventListener('click', () => {
+        if (!canEdit()) return;
+        if (!order.every((code, index) => code === correctOrder[index])) {
+          setFeedback('CHECKSUM INVALID.\nEVENT DEPENDENCIES INCONSISTENT.');
+          return;
+        }
+        try {
+          localStorage.setItem(logRecoveryKey, '1');
+        } catch (_) {
+          logRecoveredForPage = true;
+        }
+        render();
+        byId('verified-log-title').focus();
+      });
+
+      startAnalysis.addEventListener('click', () => {
+        if (!analysisAvailable()) return;
+        analysisOpened = true;
+        render();
+        byId('analysis-instructions').focus();
+      });
+
+      analysisForm.querySelector('.analysis-sources').addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const source = byId(link.hash.slice(1));
+        if (!source || source.hidden) return;
+        event.preventDefault();
+        source.open = true;
+        source.querySelector('summary').focus();
+      });
+
+      analysisForm.addEventListener('change', () => {
+        if (appliedAnalysis) return;
+        updateEvidenceCounts();
+        setAnalysisFeedback('');
+      });
+
+      byId('reset-analysis').addEventListener('click', () => {
+        if (!analysisAvailable() || readVerifiedAnalysis()) return;
+        analysisForm.reset();
+        updateEvidenceCounts();
+        setAnalysisFeedback('');
+      });
+
+      analysisForm.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!analysisAvailable() || !analysisOpened || readVerifiedAnalysis()) return;
+        const data = new FormData(analysisForm);
+        const answers = Object.fromEntries(findingIds.map(id => [id, {
+          classification: data.get(id + '-classification'),
+          evidence: data.getAll(id + '-evidence')
+        }]));
+        if (!meetsEvidenceRules(answers)) {
+          setAnalysisFeedback('CORRELATION FAILED.\nONE OR MORE FINDINGS ARE UNSUPPORTED.\nREVIEW SOURCE DOCUMENTATION.');
+          return;
+        }
+        try {
+          localStorage.setItem(analysisKey, JSON.stringify(answers));
+        } catch (_) {
+          analysisForPage = answers;
+        }
+        render();
+        byId('supplementary-title').focus();
+      });
+
+      const verifiedInvestigation = () => analysisAvailable() && !!readVerifiedAnalysis();
+
+      byId('recover-transmission003').addEventListener('click', () => {
+        if (!verifiedInvestigation()) return;
+        advanceEnding(TRANSMISSION_RECOVERED);
+        byId('transmission003-title').focus();
+      });
+
+      byId('enter-recovered-reference').addEventListener('click', () => {
+        if (!verifiedInvestigation() || endingStage() !== TRANSMISSION_RECOVERED) return;
+        referenceOpened = true;
+        render();
+        referenceInput.focus();
+      });
+
+      referenceInput.addEventListener('input', () => {
+        referenceInput.removeAttribute('aria-invalid');
+        referenceFeedback.textContent = '';
+      });
+
+      referenceForm.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!referenceOpened || !verifiedInvestigation() || endingStage() !== TRANSMISSION_RECOVERED) return;
+        if (!/^PR-?072$/i.test(referenceInput.value.trim())) {
+          referenceInput.setAttribute('aria-invalid', 'true');
+          referenceFeedback.textContent = 'REFERENCE NOT RECOGNISED.';
+          referenceInput.focus();
+          return;
+        }
+        referenceInput.value = '';
+        referenceFeedback.textContent = '';
+        advanceEnding(COMPLETED);
+        byId('episode02-completed-title').focus();
+      });
+
+      buildFindingMatrix();
       render();
       episode01?.observe(render);
+      episode02?.observe(render);
+      window.addEventListener('storage', event => {
+        if (event.key === recoveryKey || event.key === logRecoveryKey || event.key === maintenanceKey || event.key === analysisKey) render();
+      });
     });
   </script>
 </body>

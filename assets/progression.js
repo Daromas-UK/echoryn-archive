@@ -54,7 +54,41 @@
     });
   }
 
+  const episode02Key = 'echoryn.episode02.progress.v1';
+  const episode02Stages = Object.freeze({INVESTIGATING: 0, TRANSMISSION_RECOVERED: 1, COMPLETED: 2});
+
+  function readEpisode02() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(episode02Key));
+      if (Object.values(episode02Stages).includes(saved?.stage)) return {stage: saved.stage};
+    } catch (_) { /* Missing or unreadable saves start at investigation. */ }
+    return {stage: episode02Stages.INVESTIGATING};
+  }
+
+  function writeEpisode02(state) {
+    if (!Object.values(episode02Stages).includes(state?.stage)) return false;
+    try {
+      localStorage.setItem(episode02Key, JSON.stringify({stage: state.stage}));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  const episode02 = Object.freeze({
+    stages: episode02Stages,
+    read: readEpisode02,
+    write: writeEpisode02,
+    isComplete: () => readEpisode02().stage === episode02Stages.COMPLETED,
+    observe(onChange) {
+      window.addEventListener('storage', event => {
+        if (event.key === episode02Key) onChange();
+      });
+    }
+  });
+
   window.ArchiveProgress = Object.freeze({
-    episode01: Object.freeze({stages, target, match, read, write, isComplete, observe})
+    episode01: Object.freeze({stages, target, match, read, write, isComplete, observe}),
+    episode02
   });
 })();
